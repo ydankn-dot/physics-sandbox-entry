@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleyard — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">▣</span>
+    <div>
+      <h1>Tumbleyard</h1>
+      <p class="tagline">A physics sandbox: build it, break it, build it better.</p>
+    </div>
+  </div>
+  <div class="challenge-card">
+    <label for="challenge-select">Challenge</label>
+    <select id="challenge-select"></select>
+    <h2 id="challenge-title">Topple the Tower</h2>
+    <p id="challenge-goal"></p>
+    <p id="challenge-hint" class="hint"></p>
+    <div class="progress"><div id="challenge-bar"></div></div>
+    <p id="challenge-done" class="done">★ Challenge complete! ★</p>
+  </div>
+</header>
+
+<main class="yard-wrap">
+  <div id="toolbar" class="toolbar" role="toolbar" aria-label="Build tools"></div>
+  <canvas id="yard" width="1280" height="800"></canvas>
+  <div class="controls">
+    <button id="pause-button" type="button">⏸ Pause</button>
+    <button id="rebuild-button" type="button">↻ Rebuild scene</button>
+    <button id="clear-button" type="button">✕ Clear yard</button>
+    <label class="gravity">
+      <span id="gravity-label">Gravity: Earth (980)</span>
+      <input id="gravity-range" type="range" min="150" max="2400" step="10" value="980">
+    </label>
+  </div>
+  <p id="message" class="message" aria-live="polite"></p>
+  <p id="stats-line" class="stats"></p>
+</main>
+
+<footer class="help">
+  <p><strong>How to play:</strong> pick a tool above, click the yard to place parts. Grab drags any part — fling it to throw.
+  Planks rest on pins and on each other. Finish the challenge at the top, or ignore it and build whatever you like.</p>
+  <p>Keys: 1–8 switch tools · Space pauses · C clears the yard · R rebuilds the scene · G jumps to the gravity slider.</p>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
